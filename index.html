@@ -190,125 +190,7 @@
       z-index: 2;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 18px 120px;
-    }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 28px 30px;
-      box-shadow: var(--sh);
-      margin-bottom: 16px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--pink), var(--gold), var(--blue), transparent);
-      opacity: .75;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -90px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 116, 184, .16), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-ring {
-      padding: 3px;
-      border-radius: 24px;
-      flex: none;
-      background: linear-gradient(135deg, var(--gold), var(--pink), var(--blue));
-      box-shadow: 0 12px 30px rgba(255, 116, 184, .26);
-    }
-    .hero-avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 21px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-family: "Plus Jakarta Sans", var(--font-head);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      color: var(--gold);
-      border: 1px solid var(--line-gold);
-      background: rgba(245, 204, 116, .09);
-    }
-    .hero h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      line-height: 1.12;
-      background: linear-gradient(95deg, var(--tx) 10%, var(--gold) 52%, var(--pink) 96%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero p {
-      margin: 8px 0 0;
-      color: var(--mut);
-      font-size: 14.5px;
-      font-weight: 400;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
-    }
-    .stat-chip {
-      background: var(--chip);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 13px 20px;
-      min-width: 136px;
-      backdrop-filter: blur(10px);
-    }
-    .stat-chip b {
-      display: block;
-      font-family: "Plus Jakarta Sans", var(--font-head);
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--gold);
-    }
-    .stat-chip span {
-      display: block;
-      margin-top: 3px;
-      font-size: 12.5px;
-      color: var(--mut);
+      padding: 20px 18px 120px;
     }
 
     .ann {
@@ -320,7 +202,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 10px 16px;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
       box-shadow: var(--sh-soft);
     }
     .ann-tag {
@@ -357,11 +239,20 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .status-edge {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 4px max(18px, env(safe-area-inset-left, 0px)) 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
     .top {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
@@ -371,6 +262,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .tabs button, #games button, .back-btn {
       background: var(--chip);
@@ -702,10 +594,9 @@
     @media (max-width: 640px) {
       .nav { padding: 10px 14px; }
       .brand b { font-size: 16.5px; }
-      .hero { padding: 20px; }
-      .hero-avatar { width: 64px; height: 64px; border-radius: 18px; }
-      .hero h1 { font-size: 24px; }
-      .wrap { padding: 18px 12px 110px; }
+      .wrap { padding: 14px 12px 110px; }
+      .status-edge { padding: 4px max(12px, env(safe-area-inset-left, 0px)) 14px; }
+      .tabs button { padding: 8px 14px; font-size: 13px; }
       #q { max-width: none; }
       .srv-grid { grid-template-columns: 1fr; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -720,7 +611,7 @@
   <nav class="nav" id="top">
     <a class="brand" href="#" data-go="top">
       <span class="brand-ring">
-        <img data-img="logo" src="logo.png" alt="BUNNY STORE">
+        <img data-img="logo" src="./logo.png" alt="BUNNY STORE">
       </span>
       <b id="name">BUNNY STORE</b>
     </a>
@@ -733,23 +624,6 @@
   </nav>
 
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-left">
-        <div class="hero-ring">
-          <img class="hero-avatar" data-img="logo" src="logo.png" alt="BUNNY STORE">
-        </div>
-        <div>
-          <span class="hero-tag">✦ FANTASY MARKET</span>
-          <h1 id="heroName">BUNNY STORE</h1>
-          <p>เลือกโลโก้เซิร์ฟเวอร์เพื่อเปิดดูแพ็กเกจ ราคา และสต็อกคงเหลือ</p>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-chip"><b id="statOpen">0</b><span>เซิร์ฟเปิดบริการ</span></div>
-        <div class="stat-chip"><b id="statItems">0</b><span>แพ็กเกจทั้งหมด</span></div>
-      </div>
-    </section>
-
     <div class="ann">
       <span class="ann-tag">✦ ประกาศ</span>
       <div class="mq"><span class="mt" id="mt">กำลังโหลด...</span></div>
@@ -757,8 +631,11 @@
 
     <div id="games"></div>
 
-    <div class="top">
+    <div class="status-edge">
       <div class="tabs" id="tabs"></div>
+    </div>
+
+    <div class="top">
       <h2 class="gtitle" id="gname">FIVEM</h2>
     </div>
 
@@ -770,7 +647,7 @@
       <div class="toolbar">
         <div class="srv-head">
           <button class="back-btn" id="backSrv">← เลือกเซิร์ฟเวอร์</button>
-          <img id="srvLogo" data-img="logo" src="logo.png" alt="">
+          <img id="srvLogo" data-img="logo" src="./logo.png" alt="">
           <h3 id="srvTitle"></h3>
         </div>
         <input id="q" placeholder="🔍 ค้นหาไอเทม...">
@@ -784,9 +661,10 @@
   <a class="review-fab" id="reviewBtn" href="https://ptb.discord.com/channels/1405178077113487402/1405190632653197382" target="_blank" rel="noopener">💬 รีวิวการซื้อขาย</a>
 
   <script>
-    const DEFAULT_LOGO = "logo.png";
-    const IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
-    const IMG_DIRS = ["", "assets/"];
+    const DEFAULT_LOGO = "./logo.png";
+    const IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".PNG", ".JPG", ".JPEG", ".WEBP"];
+    const IMG_DIRS = ["./", "assets/", "./assets/"];
+    const ASSET_VER = "20261220";
 
     const CATALOG = {
       shopName: "BUNNY STORE",
@@ -804,7 +682,7 @@
             {
               id: "shark",
               name: "Shark Community",
-              logo: "Logo1.png",
+              logo: "./logo1.png",
               status: "open",
               items: [
                 { id: "a1", name: "เงินเขียว 1,000,000", category: "เงินเขียว", price: 50, stock: 100, preorder: false, eta: "", desc: "สะอาด ปลอดภัย", emoji: "💵", image: DEFAULT_LOGO },
@@ -834,56 +712,81 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
+    const withVer = u => /^(https?:\/\/|data:image\/)/.test(u)
+      ? u
+      : `${u}${u.includes("?") ? "&" : "?"}v=${ASSET_VER}`;
+
     function buildImgCandidates(input) {
       const raw = String(input || DEFAULT_LOGO).trim();
       if (/^(https?:\/\/|data:image\/)/.test(raw)) {
         return [raw, ...buildImgCandidates(DEFAULT_LOGO)];
       }
       const list = [];
-      const add = p => { if (p && !list.includes(p)) list.push(p); };
+      const add = p => {
+        if (!p) return;
+        const norm = p.replace(/^\.\//, "");
+        const candidate = "./" + norm;
+        if (!list.includes(candidate)) list.push(candidate);
+      };
 
-      const clean = raw.replace(/^\.?\//, "");
+      const clean = raw.replace(/^\.?\//, "").split("?")[0];
       const hasExt = /\.[a-zA-Z0-9]+$/.test(clean);
       const baseNoExt = hasExt ? clean.replace(/\.[a-zA-Z0-9]+$/, "") : clean;
       const fileName = clean.split("/").pop().replace(/\.[a-zA-Z0-9]+$/, "");
-      const variants = [fileName, fileName.toLowerCase()];
+      const variants = [fileName, fileName.toLowerCase(), fileName.charAt(0).toUpperCase() + fileName.slice(1).toLowerCase()];
 
       if (hasExt) add(clean);
       for (const ext of IMG_EXTS) add(baseNoExt + ext);
       for (const dir of IMG_DIRS) {
+        const d = dir.replace(/^\.\//, "");
         for (const name of variants) {
-          for (const ext of IMG_EXTS) add(dir + name + ext);
+          for (const ext of IMG_EXTS) add(d + name + ext);
         }
       }
       for (const fallback of ["logo", "bunny"]) {
         for (const dir of IMG_DIRS) {
-          for (const ext of IMG_EXTS) add(dir + fallback + ext);
+          const d = dir.replace(/^\.\//, "");
+          for (const ext of IMG_EXTS) add(d + fallback + ext);
         }
       }
       return list;
     }
 
+    const debugLog = {};
+    window.__bunnyImgDebug = debugLog;
+
     function applyImgFallback(imgEl, srcInput) {
       const candidates = buildImgCandidates(srcInput);
+      imgEl.dataset.src = String(srcInput || DEFAULT_LOGO);
       imgEl.dataset.idx = "0";
       imgEl.dataset.cands = JSON.stringify(candidates);
+      imgEl.onload = function () {
+        const list = JSON.parse(this.dataset.cands || "[]");
+        debugLog[this.dataset.src] = list[Number(this.dataset.idx || 0)];
+      };
       imgEl.onerror = function () {
         const list = JSON.parse(this.dataset.cands || "[]");
         const next = Number(this.dataset.idx || 0) + 1;
         if (next < list.length) {
           this.dataset.idx = String(next);
-          this.src = list[next];
+          this.src = withVer(list[next]);
         } else {
           this.onerror = null;
+          debugLog[this.dataset.src] = "FAILED";
         }
       };
-      imgEl.src = candidates[0];
+      imgEl.src = withVer(candidates[0]);
     }
 
     function imgTag(srcInput, alt, cls = "", lazy = true) {
       const cands = buildImgCandidates(srcInput);
-      return `<img ${lazy ? 'loading="lazy"' : ""} class="${esc(cls)}" src="${esc(cands[0])}" alt="${esc(alt)}" data-src="${esc(srcInput)}" onerror="window.__nextImg(this)">`;
+      return `<img ${lazy ? 'loading="lazy"' : ""} class="${esc(cls)}" src="${esc(withVer(cands[0]))}" alt="${esc(alt)}" data-src="${esc(srcInput)}" data-cands="${esc(JSON.stringify(cands))}" data-idx="0" onload="window.__okImg(this)" onerror="window.__nextImg(this)">`;
     }
+
+    window.__okImg = function (el) {
+      const list = JSON.parse(el.dataset.cands || "[]");
+      debugLog[el.dataset.src || ""] = list[Number(el.dataset.idx || 0)];
+    };
 
     window.__nextImg = function (el) {
       if (!el.dataset.cands) {
@@ -895,9 +798,10 @@
       const next = Number(el.dataset.idx || 0) + 1;
       if (next < list.length) {
         el.dataset.idx = String(next);
-        el.src = list[next];
+        el.src = withVer(list[next]);
       } else {
         el.onerror = null;
+        debugLog[el.dataset.src || ""] = "FAILED";
       }
     };
 
@@ -940,7 +844,6 @@
       D = d;
       const shop = d.shopName || "BUNNY STORE";
       $("#name").textContent = shop;
-      $("#heroName").textContent = shop;
       document.title = shop;
 
       document.querySelectorAll('img[data-img="logo"]').forEach(img => {
@@ -961,10 +864,6 @@
         $("#dcl").style.display = "grid";
         $("#reviewBtn").href = du;
       }
-
-      const allSrvs = d.games.flatMap(g => g.servers || []);
-      $("#statOpen").textContent = allSrvs.filter(isOpen).length;
-      $("#statItems").textContent = allSrvs.reduce((n, s) => n + (s.items || []).length, 0);
 
       if (first) {
         first = false;
@@ -1001,7 +900,7 @@
         const arr = list();
         $("#servers").innerHTML = arr.map(s => `
           <button type="button" class="srv-card ${isOpen(s) ? "" : "cl"}" data-s="${esc(s.id)}">
-            <div class="srv-thumb">${imgTag(s.logo || s.image || DEFAULT_LOGO, s.name)}</div>
+            <div class="srv-thumb">${imgTag(s.logo || s.image || DEFAULT_LOGO, s.name, "", false)}</div>
             <div class="srv-row">
               <span class="srv-name">${esc(s.name)}</span>
               <span class="pill ${isOpen(s) ? "ok" : "bad"}">${isOpen(s) ? "เปิดบริการ" : "ปิดบริการ"}</span>

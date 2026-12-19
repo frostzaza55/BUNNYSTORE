@@ -11,9 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* =====================================================================
-     * 1. THEME VARIABLES
-     * ===================================================================== */
     :root {
       --bg-deep: #0b0918;
       --bg-mid: #14102b;
@@ -68,9 +65,6 @@
       --sh-soft: 0 10px 24px rgba(240, 82, 156, .10);
     }
 
-    /* =====================================================================
-     * 2. BASE & BACKGROUND
-     * ===================================================================== */
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
@@ -110,9 +104,6 @@
       z-index: 1;
     }
 
-    /* =====================================================================
-     * 3. NAVBAR
-     * ===================================================================== */
     .nav {
       position: sticky;
       top: env(safe-area-inset-top, 0px);
@@ -194,9 +185,6 @@
     }
     .icon-btn svg { width: 19px; height: 19px; }
 
-    /* =====================================================================
-     * 4. LAYOUT & HERO
-     * ===================================================================== */
     .wrap {
       position: relative;
       z-index: 2;
@@ -323,9 +311,6 @@
       color: var(--mut);
     }
 
-    /* =====================================================================
-     * 5. ANNOUNCEMENT BAR
-     * ===================================================================== */
     .ann {
       display: flex;
       align-items: center;
@@ -368,9 +353,6 @@
       .mt { animation: none; padding-left: 0; }
     }
 
-    /* =====================================================================
-     * 6. TABS & CONTROLS
-     * ===================================================================== */
     #games {
       display: flex;
       gap: 8px;
@@ -425,9 +407,6 @@
       color: var(--gold);
     }
 
-    /* =====================================================================
-     * 7. SERVER CARDS
-     * ===================================================================== */
     .srv-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -507,9 +486,6 @@
       color: var(--mut);
     }
 
-    /* =====================================================================
-     * 8. ITEM VIEW & CARDS
-     * ===================================================================== */
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -698,9 +674,6 @@
       padding: 12px 14px 98px;
     }
 
-    /* =====================================================================
-     * 9. FLOATING REVIEW BUTTON
-     * ===================================================================== */
     .review-fab {
       position: fixed;
       right: max(18px, env(safe-area-inset-right, 0px));
@@ -726,9 +699,6 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, .46), 0 0 28px rgba(245, 204, 116, .38);
     }
 
-    /* =====================================================================
-     * 10. RESPONSIVE
-     * ===================================================================== */
     @media (max-width: 640px) {
       .nav { padding: 10px 14px; }
       .brand b { font-size: 16.5px; }
@@ -747,11 +717,10 @@
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
 
-  <!-- Navbar -->
   <nav class="nav" id="top">
     <a class="brand" href="#" data-go="top">
       <span class="brand-ring">
-        <img data-img="logo" src="assets/logo.png" alt="BUNNY STORE">
+        <img data-img="logo" src="logo.png" alt="BUNNY STORE">
       </span>
       <b id="name">BUNNY STORE</b>
     </a>
@@ -763,12 +732,11 @@
     <button class="icon-btn" id="tg" aria-label="สลับธีม">☀️</button>
   </nav>
 
-  <!-- Main Content -->
   <div class="wrap">
     <section class="hero">
       <div class="hero-left">
         <div class="hero-ring">
-          <img class="hero-avatar" data-img="logo" src="assets/logo.png" alt="BUNNY STORE">
+          <img class="hero-avatar" data-img="logo" src="logo.png" alt="BUNNY STORE">
         </div>
         <div>
           <span class="hero-tag">✦ FANTASY MARKET</span>
@@ -802,7 +770,7 @@
       <div class="toolbar">
         <div class="srv-head">
           <button class="back-btn" id="backSrv">← เลือกเซิร์ฟเวอร์</button>
-          <img id="srvLogo" data-img="logo" src="assets/logo.png" alt="">
+          <img id="srvLogo" data-img="logo" src="logo.png" alt="">
           <h3 id="srvTitle"></h3>
         </div>
         <input id="q" placeholder="🔍 ค้นหาไอเทม...">
@@ -816,15 +784,9 @@
   <a class="review-fab" id="reviewBtn" href="https://ptb.discord.com/channels/1405178077113487402/1405190632653197382" target="_blank" rel="noopener">💬 รีวิวการซื้อขาย</a>
 
   <script>
-    /* =====================================================================
-     * 1. ข้อมูลร้านและสินค้า (แก้ไข/ก๊อปวางเพิ่มเกม เซิร์ฟเวอร์ ไอเทม ได้ตรงนี้)
-     *    - ใส่ชื่อรูปได้ทั้งแบบมีนามสกุล (assets/logo.png)
-     *      หรือแบบไม่ใส่นามสกุล (assets/logo หรือ logo)
-     *      ระบบจะลองหา .png, .jpg, .jpeg, .webp, .gif ให้อัตโนมัติ
-     * ===================================================================== */
-    const DEFAULT_LOGO = "logo";
+    const DEFAULT_LOGO = "logo.png";
     const IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
-    const IMG_DIRS = ["assets/", ""];
+    const IMG_DIRS = ["", "assets/"];
 
     const CATALOG = {
       shopName: "BUNNY STORE",
@@ -842,16 +804,13 @@
             {
               id: "shark",
               name: "Shark Community",
-              logo: "assets/image_54cf04.jpg",
+              logo: "Logo1.png",
               status: "open",
               items: [
                 { id: "a1", name: "เงินเขียว 1,000,000", category: "เงินเขียว", price: 50, stock: 100, preorder: false, eta: "", desc: "สะอาด ปลอดภัย", emoji: "💵", image: DEFAULT_LOGO },
                 { id: "a2", name: "เงินเขียว 5,000,000", category: "เงินเขียว", price: 220, stock: 50, preorder: false, eta: "", desc: "สะอาด ปลอดภัย", emoji: "💵", image: DEFAULT_LOGO },
                 { id: "a3", name: "เงินเขียว 10,000,000", category: "เงินเขียว", price: 400, stock: 20, preorder: false, eta: "", desc: "สะอาด ปลอดภัย", emoji: "💵", image: DEFAULT_LOGO },
                 { id: "a4", name: "เงินเขียว 50,000,000", category: "เงินเขียว", price: 1900, stock: 3, preorder: false, eta: "", desc: "แพ็กใหญ่ ราคาพิเศษ", emoji: "💵", image: DEFAULT_LOGO }
-                /* --- ช่องเพิ่มไอเทมใหม่ ---
-                ,{ id: "a5", name: "ชื่อไอเทมใหม่", category: "เงินเขียว", price: 100, stock: 10, preorder: false, eta: "", desc: "รายละเอียด", emoji: "💵", image: DEFAULT_LOGO }
-                */
               ]
             },
             {
@@ -864,27 +823,17 @@
                 { id: "b2", name: "เงินเขียว 5,000,000", category: "เงินเขียว", price: 220, stock: 0, preorder: false, eta: "", desc: "ปิดให้บริการชั่วคราว", emoji: "💵", image: DEFAULT_LOGO }
               ]
             }
-            /* --- ช่องเพิ่มเซิร์ฟเวอร์ใหม่ ---
-            ,{ id: "new-srv", name: "ชื่อเซิร์ฟเวอร์ใหม่", logo: DEFAULT_LOGO, status: "open", items: [] }
-            */
           ]
         }
-        /* --- ช่องเพิ่มเกมใหม่ ---
-        ,{ id: "new-game", name: "ชื่อเกมใหม่", emoji: "🎮", servers: [] }
-        */
       ]
     };
 
-    /* =====================================================================
-     * 2. HELPERS & MULTI-FORMAT IMAGE LOADER (รองรับ .png .jpg .jpeg .webp .gif)
-     * ===================================================================== */
     const $ = s => document.querySelector(s);
     const fmt = n => Number(n).toLocaleString("th-TH");
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
-    // สร้างรายการพาธไฟล์ที่อาจเป็นไปได้จากชื่อรูป (รองรับทั้ง URL เต็มและไฟล์บน GitHub)
     function buildImgCandidates(input) {
       const raw = String(input || DEFAULT_LOGO).trim();
       if (/^(https?:\/\/|data:image\/)/.test(raw)) {
@@ -897,19 +846,15 @@
       const hasExt = /\.[a-zA-Z0-9]+$/.test(clean);
       const baseNoExt = hasExt ? clean.replace(/\.[a-zA-Z0-9]+$/, "") : clean;
       const fileName = clean.split("/").pop().replace(/\.[a-zA-Z0-9]+$/, "");
+      const variants = [fileName, fileName.toLowerCase()];
 
-      // 1) ลองพาธที่ผู้ใช้ระบุมาก่อน
       if (hasExt) add(clean);
-
-      // 2) ลองเปลี่ยนนามสกุล (.png, .jpg, .jpeg, .webp, .gif) บนพาธเดิม
       for (const ext of IMG_EXTS) add(baseNoExt + ext);
-
-      // 3) ลองหาในโฟลเดอร์ assets/ และ root
       for (const dir of IMG_DIRS) {
-        for (const ext of IMG_EXTS) add(dir + fileName + ext);
+        for (const name of variants) {
+          for (const ext of IMG_EXTS) add(dir + name + ext);
+        }
       }
-
-      // 4) Fallback สุดท้ายไปที่ logo และ bunny
       for (const fallback of ["logo", "bunny"]) {
         for (const dir of IMG_DIRS) {
           for (const ext of IMG_EXTS) add(dir + fallback + ext);
@@ -956,16 +901,12 @@
       }
     };
 
-    /* =====================================================================
-     * 3. STATE & RENDER
-     * ===================================================================== */
     let D = CATALOG, gi = 0, tab = "open", sid = null, first = true;
     const G = () => D.games[gi];
     const isOpen = s => (s.status || "open") !== "closed";
     const list = () => (G()?.servers || []).filter(s => tab === "open" ? isOpen(s) : !isOpen(s));
     const S = () => list().find(s => s.id === sid) || null;
 
-    // เสียง hover แบบระฆังแก้วแฟนตาซี (เฉพาะการ์ดสินค้า)
     let audioCtx = null, lastHover = 0;
     function playHoverSound() {
       const now = performance.now();
@@ -1002,7 +943,6 @@
       $("#heroName").textContent = shop;
       document.title = shop;
 
-      // โหลดโลโก้ร้านหลักแบบรองรับหลายนามสกุล
       document.querySelectorAll('img[data-img="logo"]').forEach(img => {
         applyImgFallback(img, d.shopLogo || DEFAULT_LOGO);
       });
@@ -1107,9 +1047,6 @@
       }).join("") || (s ? '<div class="empty">ไม่มีรายการ</div>' : "");
     }
 
-    /* =====================================================================
-     * 4. EVENTS & THEME
-     * ===================================================================== */
     $("#games").onclick = e => {
       if (e.target.dataset.g != null) { gi = +e.target.dataset.g; sid = null; render(); }
     };
@@ -1145,9 +1082,6 @@
       }
     });
 
-    /* =====================================================================
-     * 5. PARTICLE FX (ละอองดาวเวทมนตร์ + กลีบซากุระ)
-     * ===================================================================== */
     (function () {
       if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
       const c = $("#fx"), x = c.getContext("2d");

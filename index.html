@@ -1,145 +1,755 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BUNNY STORE</title>
-<meta name="claude:search" content="BUNNY STORE หน้าเว็บร้านขายเงินเขียว FiveM แยกตามเซิร์ฟเวอร์ ดูราคาและจำนวนคงเหลือ มีแท็บเปิดให้บริการอยู่และปิดบริการแล้ว รายชื่อเซิร์ฟเวอร์อยู่ฝั่งซ้าย ข้อความประกาศเลื่อน ธีมพาสเทลชมพู ขาว ฟ้า มีกระต่ายมาสคอต">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg1:#fff0f6;--bg2:#ffffff;--bg3:#e8f4ff;--card:#ffffff;--line:#ffd3e4;--pink:#ff7eb6;--pink2:#ffa8cf;--blue:#5aaeff;--blue2:#bfe0ff;--tx:#3a3560;--mut:#8b86ad;--ok:#7ed9a8;--low:#ffcf70;--bad:#ff8fa3;--sh:#ff7eb633;--chip:#fff;--box:#ffffffcc;--nav:#ffffffcc}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1530;--bg2:#1a1830;--bg3:#12253f;--card:#241f3f;--line:#5b2f55;--tx:#f4eeff;--mut:#b5acd6;--sh:#ff7eb622;--chip:#241f3f;--box:#241f3fcc;--nav:#1a1830d9}}
-:root[data-theme="dark"]{--bg1:#2a1530;--bg2:#1a1830;--bg3:#12253f;--card:#241f3f;--line:#5b2f55;--tx:#f4eeff;--mut:#b5acd6;--sh:#ff7eb622;--chip:#241f3f;--box:#241f3fcc;--nav:#1a1830d9}
-*{box-sizing:border-box}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;font-family:Kanit,sans-serif;color:var(--tx);min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2) 45%,var(--bg3)) fixed}
-header{text-align:center;padding:26px 16px 4px}
-.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 24px var(--sh),0 0 0 3px var(--pink2)}
-h1{font-family:Fredoka,Kanit,sans-serif;margin:10px 0 0;font-size:38px;letter-spacing:3px;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ann{background:var(--box);border:2px dashed var(--pink2);margin:16px auto;max-width:none;width:calc(100% - 28px);padding:10px 18px;border-radius:18px;color:var(--tx);display:flex;gap:14px;align-items:center}
-.mq{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
-.mt{display:inline-block;padding-left:100%;animation:mq 20s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}.mq:hover .mt{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.mq{white-space:normal}.mt{animation:none;padding-left:0}}
-.wrap{max-width:none;margin:0;padding:0 14px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h2{margin:0;font-family:Fredoka,Kanit,sans-serif;font-size:28px;color:var(--pink);letter-spacing:2px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.side button,#games button{background:var(--chip);color:var(--mut);border:2px solid var(--line);padding:9px 18px;border-radius:24px;cursor:pointer;font-family:inherit;font-size:15px;transition:.15s}
-.tabs button:hover,.side button:hover{transform:translateY(-2px)}
-.tabs button.on,.side button.on,#games button.on{background:linear-gradient(90deg,var(--pink),var(--blue));color:#fff;border-color:transparent;box-shadow:0 4px 14px var(--sh)}
-#games{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.layout{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
-aside{position:sticky;top:12px}aside h4{color:var(--pink);margin:0 0 10px;font-weight:600}
-.side{display:flex;flex-direction:column;gap:8px}.side button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;border-radius:18px}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ok)}.dot.c{background:var(--bad)}
-.none{color:var(--mut);font-size:14px}
-#q{width:100%;max-width:340px;padding:11px 16px;background:var(--chip);border:2px solid var(--line);border-radius:24px;color:var(--tx);font-family:inherit;outline:none}#q:focus{border-color:var(--blue)}
-.closedmsg{margin-top:14px;padding:10px 16px;border-radius:14px;background:var(--bad);color:#3a3560}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:16px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 12px 16px;position:relative;transition:.2s;box-shadow:0 4px 16px var(--sh)}
-.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 12px 30px var(--sh);border-color:var(--blue2)}
-.card.cl .pic{filter:grayscale(.8);opacity:.7}
-.pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:var(--bg3)}
-.badge{position:absolute;top:20px;left:20px;font-size:12px;padding:3px 12px;border-radius:12px;background:var(--pink);color:#fff}
-.card h3{margin:12px 6px 2px;font-size:17px}.card p{color:var(--mut);font-size:13px;margin:0 6px 6px}
-.price{margin:4px 6px 0;font-size:24px;font-weight:600;color:var(--pink)}
-.row{display:flex;justify-content:space-between;align-items:center;margin:8px 6px 0;font-size:13px;color:var(--mut)}
-.st{padding:3px 12px;border-radius:12px;font-size:12px;color:#3a3560}.st.ok{background:var(--ok)}.st.low{background:var(--low)}.st.out{background:var(--bad)}
-.btn{background:linear-gradient(90deg,var(--pink),var(--blue));color:#fff;padding:8px 18px;border-radius:20px;text-decoration:none;font-size:14px;white-space:nowrap}.empty{color:var(--mut);padding:30px 0}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 30px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}aside{position:static}.side{flex-direction:row;flex-wrap:wrap}.side button{width:auto}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BUNNY STORE</title>
+  <meta name="claude:search" content="BUNNY STORE หน้าเว็บร้านขายเงินเขียว FiveM แยกตามเซิร์ฟเวอร์ ดูราคาและจำนวนคงเหลือ มีแท็บเปิดให้บริการอยู่และปิดบริการแล้ว รายชื่อเซิร์ฟเวอร์อยู่ฝั่งซ้าย ข้อความประกาศเลื่อน ธีมพาสเทลชมพู ขาว ฟ้า มีกระต่ายมาสคอต">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);backdrop-filter:blur(12px);z-index:12}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;gap:26px;padding:10px 16px;border-bottom:2px solid var(--line);box-shadow:0 6px 24px var(--sh);backdrop-filter:blur(12px);
- background:radial-gradient(circle at 17% 30%,#ffa8cf 0 1.5px,transparent 2px),radial-gradient(circle at 44% 72%,#bfe0ff 0 1.5px,transparent 2px),radial-gradient(circle at 63% 24%,#ffa8cf 0 1px,transparent 2px),radial-gradient(circle at 82% 66%,#bfe0ff 0 1.5px,transparent 2px),var(--nav)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px var(--pink2)}
-.brand b{font-family:Fredoka,Kanit,sans-serif;font-size:25px;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:22px}.links a{color:var(--tx);text-decoration:none;font-size:15px;opacity:.85}.links a:hover{color:var(--pink);opacity:1}
-.sp{flex:1}.icons{display:flex;align-items:center;gap:12px}.icons a{width:34px;height:34px;display:grid;place-items:center;color:var(--tx)}.icons a:hover{color:var(--blue)}.icons svg{width:24px;height:24px}
-.vl{width:1px;height:24px;background:var(--line)}
-.tg{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--chip);cursor:pointer;font-size:18px;line-height:1}.tg:hover{border-color:var(--pink2)}
-@media(max-width:640px){.nav{flex-wrap:wrap;gap:6px 12px;padding:8px 14px}.links{order:3;width:100%;justify-content:center;gap:18px}.brand b{font-size:20px}}
-#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
-</style>
+  <!-- ==================== STYLES ==================== -->
+  <style>
+    :root {
+      --bg1: #fff0f6;
+      --bg2: #ffffff;
+      --bg3: #e8f4ff;
+      --card: #ffffff;
+      --line: #ffd3e4;
+      --pink: #ff7eb6;
+      --pink2: #ffa8cf;
+      --blue: #5aaeff;
+      --blue2: #bfe0ff;
+      --tx: #3a3560;
+      --mut: #8b86ad;
+      --ok: #7ed9a8;
+      --low: #ffcf70;
+      --bad: #ff8fa3;
+      --sh: #ff7eb633;
+      --chip: #fff;
+      --box: #ffffffcc;
+      --nav: #ffffffcc;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg1: #2a1530;
+        --bg2: #1a1830;
+        --bg3: #12253f;
+        --card: #241f3f;
+        --line: #5b2f55;
+        --tx: #f4eeff;
+        --mut: #b5acd6;
+        --sh: #ff7eb622;
+        --chip: #241f3f;
+        --box: #241f3fcc;
+        --nav: #1a1830d9;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg1: #2a1530;
+      --bg2: #1a1830;
+      --bg3: #12253f;
+      --card: #241f3f;
+      --line: #5b2f55;
+      --tx: #f4eeff;
+      --mut: #b5acd6;
+      --sh: #ff7eb622;
+      --chip: #241f3f;
+      --box: #241f3fcc;
+      --nav: #1a1830d9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Kanit, sans-serif;
+      color: var(--tx);
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg1), var(--bg2) 45%, var(--bg3)) fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--nav);
+      backdrop-filter: blur(12px);
+      z-index: 12;
+    }
+
+    /* Sakura Background Canvas */
+    #sakura {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Top Navbar */
+    .nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 6px 24px var(--sh);
+      backdrop-filter: blur(12px);
+      background:
+        radial-gradient(circle at 17% 30%, #ffa8cf 0 1.5px, transparent 2px),
+        radial-gradient(circle at 44% 72%, #bfe0ff 0 1.5px, transparent 2px),
+        radial-gradient(circle at 63% 24%, #ffa8cf 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 66%, #bfe0ff 0 1.5px, transparent 2px),
+        var(--nav);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--pink2);
+    }
+
+    .brand b {
+      font-family: Fredoka, Kanit, sans-serif;
+      font-size: 25px;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .links a {
+      color: var(--tx);
+      text-decoration: none;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .links a:hover {
+      color: var(--pink);
+      opacity: 1;
+    }
+
+    .sp { flex: 1; }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icons a {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--tx);
+    }
+
+    .icons a:hover { color: var(--blue); }
+    .icons svg { width: 24px; height: 24px; }
+
+    .vl {
+      width: 1px;
+      height: 24px;
+      background: var(--line);
+    }
+
+    .tg {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--chip);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .tg:hover { border-color: var(--pink2); }
+
+    /* Announcement Bar */
+    .ann {
+      background: var(--box);
+      border: 2px dashed var(--pink2);
+      margin: 16px auto;
+      width: calc(100% - 28px);
+      padding: 10px 18px;
+      border-radius: 18px;
+      color: var(--tx);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .mq {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .mt {
+      display: inline-block;
+      padding-left: 100%;
+      animation: mq 20s linear infinite;
+    }
+
+    @keyframes mq { to { transform: translateX(-100%); } }
+    .mq:hover .mt { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq { white-space: normal; }
+      .mt { animation: none; padding-left: 0; }
+    }
+
+    /* Main Container */
+    .wrap {
+      margin: 0;
+      padding: 0 14px 40px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Fredoka, Kanit, sans-serif;
+      font-size: 28px;
+      color: var(--pink);
+      letter-spacing: 2px;
+    }
+
+    /* Filter Buttons & Tabs */
+    #games {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabs button,
+    .side button,
+    #games button {
+      background: var(--chip);
+      color: var(--mut);
+      border: 2px solid var(--line);
+      padding: 9px 18px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      transition: 0.15s;
+    }
+
+    .tabs button:hover,
+    .side button:hover {
+      transform: translateY(-2px);
+    }
+
+    .tabs button.on,
+    .side button.on,
+    #games button.on {
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px var(--sh);
+    }
+
+    /* Layout: Sidebar + Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 80px;
+    }
+
+    aside h4 {
+      color: var(--pink);
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      width: 100%;
+      border-radius: 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+      background: var(--ok);
+    }
+
+    .dot.c { background: var(--bad); }
+    .none { color: var(--mut); font-size: 14px; }
+
+    #q {
+      width: 100%;
+      max-width: 340px;
+      padding: 11px 16px;
+      background: var(--chip);
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      color: var(--tx);
+      font-family: inherit;
+      outline: none;
+    }
+
+    #q:focus { border-color: var(--blue); }
+
+    .closedmsg {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--bad);
+      color: #3a3560;
+    }
+
+    /* Item Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 12px 12px 16px;
+      position: relative;
+      transition: 0.2s;
+      box-shadow: 0 4px 16px var(--sh);
+    }
+
+    .card:hover {
+      transform: translateY(-5px) rotate(-0.4deg);
+      box-shadow: 0 12px 30px var(--sh);
+      border-color: var(--blue2);
+    }
+
+    .card.cl .pic {
+      filter: grayscale(0.8);
+      opacity: 0.7;
+    }
+
+    .pic {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background: var(--bg3);
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 12px;
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .card h3 {
+      margin: 12px 6px 2px;
+      font-size: 17px;
+    }
+
+    .card p {
+      color: var(--mut);
+      font-size: 13px;
+      margin: 0 6px 6px;
+    }
+
+    .price {
+      margin: 4px 6px 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--pink);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 6px 0;
+      font-size: 13px;
+      color: var(--mut);
+    }
+
+    .st {
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #3a3560;
+    }
+
+    .st.ok { background: var(--ok); }
+    .st.low { background: var(--low); }
+    .st.out { background: var(--bad); }
+
+    .empty {
+      color: var(--mut);
+      padding: 30px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mut);
+      font-size: 13px;
+      padding: 0 0 30px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .side { flex-direction: row; flex-wrap: wrap; }
+      .side button { width: auto; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { flex-wrap: wrap; gap: 6px 12px; padding: 8px 14px; }
+      .links { order: 3; width: 100%; justify-content: center; gap: 18px; }
+      .brand b { font-size: 20px; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="sakura" aria-hidden="true"></canvas>
-<nav class="nav" id="top"><a class="brand" href="#" data-go="top"><img src="assets/bunny.jpg" alt="BUNNY"><b id="name">BUNNY STORE</b></a>
-<div class="links"><a id="contact" style="display:none" target="_blank" rel="noopener">ติดต่อแอดมิน</a></div>
-<span class="sp"></span><div class="icons"><a id="dcl" style="display:none" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><span class="vl"></span><button class="tg" id="tg" aria-label="สลับธีม">🌙</button></div></nav>
-<div class="ann"><div class="mq"><span class="mt" id="mt">กำลังโหลด...</span></div></div>
-<div class="wrap">
-  <div id="games"></div>
-  <div class="top"><h2 id="gname">FIVEM</h2><div class="tabs" id="tabs"></div></div>
-  <div class="layout">
-    <aside id="srv"><h4>🌐 เซิร์ฟเวอร์</h4><div class="side" id="servers"></div></aside>
-    <main><input id="q" placeholder="🔍 ค้นหาไอเทม..."><div id="note"></div><div class="grid" id="grid"></div></main>
+
+  <!-- Background Effect -->
+  <canvas id="sakura" aria-hidden="true"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="nav" id="top">
+    <a class="brand" href="#" data-go="top">
+      <img src="assets/bunny.jpg" alt="BUNNY">
+      <b id="name">BUNNY STORE</b>
+    </a>
+
+    <div class="links">
+      <a id="contact" style="display:none" target="_blank" rel="noopener">ติดต่อแอดมิน</a>
+    </div>
+
+    <span class="sp"></span>
+
+    <div class="icons">
+      <a id="dcl" style="display:none" target="_blank" rel="noopener" aria-label="Discord">
+        <svg viewBox="0 0 24 24">
+          <path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+        </svg>
+      </a>
+      <span class="vl"></span>
+      <button class="tg" id="tg" aria-label="สลับธีม">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Announcement Marquee -->
+  <div class="ann">
+    <div class="mq">
+      <span class="mt" id="mt">กำลังโหลด...</span>
+    </div>
   </div>
-</div>
-<footer id="upd"></footer>
-<script>
-const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString("th-TH");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeImg=u=>/^(https?:\/\/|assets\/|\/assets\/|data:image\/)/.test(u||"")?u:"assets/bunny.jpg";
-let D,gi=0,tab="open",sid=null,first=true;
-const G=()=>D.games[gi],isOpen=s=>(s.status||"open")!=="closed";
-const list=()=>(G()?.servers||[]).filter(s=>tab==="open"?isOpen(s):!isOpen(s));
-const S=()=>list().find(s=>s.id===sid)||list()[0];
-function load(){fetch("/api/catalog").then(r=>r.json()).then(d=>{D=d;
-  $("#name").textContent=d.shopName||"BUNNY STORE";document.title=d.shopName||"BUNNY STORE";
-  $("#mt").textContent="📢 "+(d.announce||"");$("#mt").style.animationDuration=Math.max(10,$("#mt").scrollWidth/90)+"s";
-  $("#upd").textContent=d.updatedAt?"อัพเดตล่าสุด "+new Date(d.updatedAt).toLocaleString("th-TH"):"";
-  if(/^https?:\/\//.test(d.contactUrl||"")){$("#contact").href=d.contactUrl;$("#contact").style.display="inline-block"}
-  const du=d.discordUrl||d.facebookUrl||"";if(/^https?:\/\//.test(du)){$("#dcl").href=du;$("#dcl").style.display="grid"}
-  if(first){first=false;if(G()&&!G().servers.some(isOpen)&&G().servers.length)tab="closed"}
-  render()}).catch(()=>$("#mt").textContent="โหลดข้อมูลไม่สำเร็จ")}
-function render(){
-  const g=G();if(!g){$("#grid").innerHTML='<div class="empty">ยังไม่มีเกม</div>';return}
-  $("#games").innerHTML=D.games.length>1?D.games.map((x,i)=>`<button class="${i==gi?"on":""}" data-g="${i}">${esc(x.emoji)} ${esc(x.name)}</button>`).join(""):"";
-  $("#gname").textContent=`${g.emoji||""} ${g.name}`;
-  const no=g.servers.filter(isOpen).length,nc=g.servers.length-no;
-  $("#tabs").innerHTML=`<button class="${tab=="open"?"on":""}" data-t="open">🟢 เปิดให้บริการอยู่ (${no})</button><button class="${tab=="closed"?"on":""}" data-t="closed">🔴 ปิดบริการแล้ว (${nc})</button>`;
-  const cur=S();sid=cur?.id;
-  $("#servers").innerHTML=list().map(s=>`<button class="${s.id==sid?"on":""}" data-s="${esc(s.id)}"><span class="dot ${isOpen(s)?"":"c"}"></span>${esc(s.name)}</button>`).join("")||'<span class="none">ไม่มีเซิร์ฟเวอร์ในหมวดนี้</span>';
-  items()}
-function items(){
-  const s=S(),q=$("#q").value.toLowerCase(),cl=s&&!isOpen(s);
-  $("#note").innerHTML=cl?'<div class="closedmsg">🔴 เซิร์ฟเวอร์นี้ปิดบริการแล้ว</div>':"";
-  const L=(s?.items||[]).filter(i=>(i.name+i.category+i.desc).toLowerCase().includes(q));
-  $("#grid").innerHTML=L.map(i=>{const st=cl?["out","ปิดบริการ"]:i.stock<1?["out","หมด"]:i.stock<=5?["low","ใกล้หมด"]:["ok","มีของ"];return `
-   <div class="card ${cl?"cl":""}">${i.preorder?'<span class="badge">พรีออเดอร์</span>':""}
-   <img class="pic" loading="lazy" src="${esc(safeImg(i.image))}" alt="${esc(i.name)}" onerror="this.onerror=null;this.src='assets/bunny.jpg'">
-   <h3>${esc(i.emoji)} ${esc(i.name)}</h3><p>${esc(i.category)}${i.desc?" · "+esc(i.desc):""}</p>${i.eta?`<p>⏱ ${esc(i.eta)}</p>`:""}
-   <div class="price">${fmt(i.price)} ฿</div>
-   <div class="row"><span>คงเหลือ ${fmt(i.stock)}</span><span class="st ${st[0]}">${st[1]}</span></div></div>`}).join("")||(s?'<div class="empty">ไม่มีรายการ</div>':"")}
-$("#games").onclick=e=>{if(e.target.dataset.g!=null){gi=+e.target.dataset.g;sid=null;render()}};
-$("#tabs").onclick=e=>{const t=e.target.closest("button")?.dataset.t;if(t){tab=t;sid=null;render()}};
-$("#servers").onclick=e=>{const b=e.target.closest("button");if(b){sid=b.dataset.s;render()}};
-$("#q").oninput=items;
-const root=document.documentElement;
-function theme(t){root.dataset.theme=t;$("#tg").textContent=t=="dark"?"☀️":"🌙"}
-let sv;try{sv=localStorage.getItem("theme")}catch(e){}
-theme(sv||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
-$("#tg").onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";theme(t);try{localStorage.setItem("theme",t)}catch(e){}};
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();(a.dataset.go=="top"?document.body:$("#srv")).scrollIntoView({behavior:"smooth",block:"start"})}});
-(function(){
- if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const c=$("#sakura"),x=c.getContext("2d"),pal=["#ffc2dc","#ffb0d0","#ffd6e8","#ff9ec7","#ffe4f0"];let W,H,F=[];
- const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:-12,r:4+Math.random()*4,v:.22+Math.random()*.3,s:Math.random()*6.28,w:.2+Math.random()*.3,a:Math.random()*6.28,va:(Math.random()-.5)*.016,t:Math.random()*6.28,c:pal[Math.random()*pal.length|0]});
- function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-  const n=Math.min(18,Math.floor(W/60));while(F.length<n)F.push(mk(true));F.length=n}
- function petal(r){x.beginPath();x.moveTo(0,-.6*r);
-  x.bezierCurveTo(.25*r,-1.1*r,1.05*r,-.8*r,.85*r,.1*r);x.bezierCurveTo(.65*r,.75*r,.2*r,1.05*r,0,1.15*r);
-  x.bezierCurveTo(-.2*r,1.05*r,-.65*r,.75*r,-.85*r,.1*r);x.bezierCurveTo(-1.05*r,-.8*r,-.25*r,-1.1*r,0,-.6*r);x.closePath()}
- function tick(){x.clearRect(0,0,W,H);
-  for(const f of F){f.y+=f.v;f.s+=.007;f.x+=Math.sin(f.s)*f.w+.12;f.a+=f.va;f.t+=.014;
-   if(f.y>H+14||f.x>W+14)Object.assign(f,mk(false));
-   x.save();x.translate(f.x,f.y);x.rotate(f.a);x.scale(.55+.45*Math.abs(Math.cos(f.t)),1);
-   petal(f.r);x.globalAlpha=.88;x.fillStyle=f.c;x.fill();x.lineWidth=.8;x.strokeStyle="rgba(255,126,182,.45)";x.stroke();x.restore()}
-  requestAnimationFrame(tick)}
- size();addEventListener("resize",size);tick()})();
-load();setInterval(load,60000);
-</script>
-</body>
-</html>
+
+  <!-- Main Content -->
+  <div class="wrap">
+    <div id="games"></div>
+
+    <div class="top">
+      <h2 id="gname">FIVEM</h2>
+      <div class="tabs" id="tabs"></div>
+    </div>
+
+    <div class="layout">
+      <aside id="srv">
+        <h4>🌐 เซิร์ฟเวอร์</h4>
+        <div class="side" id="servers"></div>
+      </aside>
+
+      <main>
+        <input id="q" placeholder="🔍 ค้นหาไอเทม...">
+        <div id="note"></div>
+        <div class="grid" id="grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="upd"></footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    /* =====================================================================
+     * 1) ตั้งค่าข้อมูลร้านและรายการสินค้า (แก้ไข / ก๊อปวางเพิ่มในอนาคตได้เลย)
+     * ===================================================================== */
+    const CATALOG = {
+      shopName: "BUNNY STORE",
+      announce: "ยินดีต้อนรับสู่ BUNNY STORE 🐰 บริการขายเงินเขียว สะอาด ปลอดภัย 100%",
+      contactUrl: "",   // ใส่ลิงก์ติดต่อ เช่น "https://discord.gg/xxxx"
+      discordUrl: "",   // ใส่ลิงก์ Discord เช่น "https://discord.gg/xxxx"
+      updatedAt: "",    // เช่น "2026-12-19T12:00:00Z" (เว้นว่างได้)
+
+      games: [
+        {
+          id: "fivem",
+          name: "FIVEM",
+          emoji: "🚗",
+          servers: [
+            {
+              id: "shark",
+              name: "Shark Community",
+              status: "open", // "open" = เปิดบริการ | "closed" = ปิดบริการ
+              items: [
+                {
+                  id: "a1",
+                  name: "เงินเขียว 1,000,000",
+                  category: "เงินเขียว",
+                  price: 50,
+                  stock: 100,
+                  preorder: false,
+                  eta: "",
+                  desc: "สะอาด ปลอดภัย",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                },
+                {
+                  id: "a2",
+                  name: "เงินเขียว 5,000,000",
+                  category: "เงินเขียว",
+                  price: 220,
+                  stock: 50,
+                  preorder: false,
+                  eta: "",
+                  desc: "สะอาด ปลอดภัย",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                },
+                {
+                  id: "a3",
+                  name: "เงินเขียว 10,000,000",
+                  category: "เงินเขียว",
+                  price: 400,
+                  stock: 20,
+                  preorder: false,
+                  eta: "",
+                  desc: "สะอาด ปลอดภัย",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                },
+                {
+                  id: "a4",
+                  name: "เงินเขียว 50,000,000",
+                  category: "เงินเขียว",
+                  price: 1900,
+                  stock: 3,
+                  preorder: false,
+                  eta: "",
+                  desc: "แพ็กใหญ่ ราคาพิเศษ",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                }
+
+                /* --- ก๊อปวางบล็อกนี้เพื่อเพิ่มไอเทมใหม่ ---
+                ,{
+                  id: "a5",
+                  name: "ชื่อไอเทมใหม่",
+                  category: "หมวดหมู่",
+                  price: 100,
+                  stock: 10,
+                  preorder: false,
+                  eta: "ส่งมอบภายใน 5-15 นาที",
+                  desc: "รายละเอียดสินค้า",
+                  emoji: "🎁",
+                  image: "assets/bunny.jpg"
+                }
+                */
+              ]
+            },
+            {
+              id: "summer",
+              name: "Summer City",
+              status: "closed",
+              items: [
+                {
+                  id: "b1",
+                  name: "เงินเขียว 1,000,000",
+                  category: "เงินเขียว",
+                  price: 50,
+                  stock: 0,
+                  preorder: false,
+                  eta: "",
+                  desc: "ปิดให้บริการชั่วคราว",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                },
+                {
+                  id: "b2",
+                  name: "เงินเขียว 5,000,000",
+                  category: "เงินเขียว",
+                  price: 220,
+                  stock: 0,
+                  preorder: false,
+                  eta: "",
+                  desc: "ปิดให้บริการชั่วคราว",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                }
+              ]
+            }
+
+            /* --- ก๊อปวางบล็อกนี้เพื่อเพิ่มเซิร์ฟเวอร์ใหม่ ---
+            ,{
+              id: "new-server",
+              name: "ชื่อเซิร์ฟเวอร์ใหม่",
+              status: "open",
+              items: [
+                {
+                  id: "n1",
+                  name: "เงินเขียว 1,000,000",
+                  category: "เงินเขียว",
+                  price: 50,
+                  stock: 10,
+                  preorder: false,
+                  eta: "",
+                  desc: "สะอาด ปลอดภัย",
+                  emoji: "💵",
+                  image: "assets/bunny.jpg"
+                }
+              ]
+            }
+            */
+          ]
+        }
+
+        /* --- ก๊อปวางบล็อกนี้เพื่อเพิ่มเกมใหม่ ---
+        ,{
+          id: "other-game",
+          name: "ชื่อเกมใหม่",
+          emoji: "🎮",
+          servers: [
+            {
+              id: "srv-1",
+              name: "Server 1",
+              status: "open",
+              items: [
+                {
+                  id: "g1",
+                  name: "ไอเทมตัวอย่าง",
+                  category: "ทั่วไป",
+                  price: 100,
+                  stock: 5,
+                  preorder: false,
+                  eta: "",
+                  desc: "รายละเอียดสินค้า",
+                  emoji: "💎",
+                  image: "assets/bunny.jpg"
+                }
+              ]
+            }
+          ]
+        }
+        */
+      ]
+    };
+
+    /* =====================================================================
+     * 2) ฟังก์ชันหลักของหน้าเว็บ
+     * ===================================================================== */
+    const $ = s => document.querySelector(s);
+    const fmt = n => Number(n).toLocaleString("th-TH");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const safeImg = u => /^(https?:\/\/|assets\/|\/assets\/|data:image\/)/.test(u || "") ? u : "assets/bunny.jpg";
+
+    let D = CATALOG;
+    let gi = 0;
+    let tab = "open";
+    let sid = null;
+    let first = true;
+
+    const G = () => D.games[gi];
+    const isOpen = s => (s.status || "open") !== "closed";
+    const list = () => (G()?.servers || []).filter(s => tab === "open" ? isOpen(s) : !isOpen(s));
+    const S = () => list().find(s => s.id === sid) || list()[0];
+
+    function applyData(d) {
+      D = d;
+      $("#name").textContent = d.shopName || "BUNNY STORE";
+      document.title = d.shopName || "BUNNY STORE";
+      $("#mt").textContent = "📢 " + (d.announce || "");
+      $("#mt").style.animationDuration = Math.max(10, $("#mt").scrollWidth / 90) + "s";
+      $("#upd").textContent = d.updatedAt ? "อัพเดตล่าสุด " + new Date(d.updatedAt).toLocaleString("th-TH") : "";
+
+      if (/^https?:\/\//.test(d.contactUrl || "")) {
+        $("#contact").href = d.contactUrl;
+        $("#contact").style.display = "inline-block";
+      }
+      const du = d.discordUrl || d.facebookUrl || "";
+      if (/^https?:\/\//.test(du)) {
+        $("#dcl").href = du;
+        $("#dcl").style.display = "grid";
+      }
+
+      if (first) {
+        first = false;
+        if (G() && !G().servers.some(isOpen) && G().servers.length) tab
